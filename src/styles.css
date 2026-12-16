@@ -1,0 +1,307 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Beauty Success design system.
+ * One continuous warm-ivory canvas: sections never get their own background colour
+ * or divider lines. Colour comes from watercolour washes and butterflies.
+ */
+
+@theme inline {
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand palette */
+  --color-ink: var(--ink);
+  --color-ivory: var(--ivory);
+  --color-silk: var(--silk);
+  --color-pink: var(--pink);
+  --color-orange: var(--orange);
+  --color-red: var(--red);
+  --color-lavender: var(--lavender);
+  --color-gold: var(--gold);
+  --color-ink-soft: var(--ink-soft);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  --ink: oklch(0.173 0 0); /* #101010 */
+  --ivory: oklch(0.966 0.013 82.4); /* #F8F3EA */
+  --silk: oklch(0.924 0.023 75.9); /* #EFE4D5 */
+  --pink: oklch(0.647 0.2 356.5); /* #E64B91 */
+  --orange: oklch(0.731 0.167 59.7); /* #F28A16 */
+  --red: oklch(0.607 0.218 28.2); /* #E8322B */
+  --lavender: oklch(0.606 0.094 316); /* #9870A8 */
+  --gold: oklch(0.815 0.157 82.4); /* #F4B72B */
+  --ink-soft: oklch(0.459 0.014 59.3);
+
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: var(--ivory);
+  --card-foreground: var(--ink);
+  --popover: var(--ivory);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--silk);
+  --secondary-foreground: var(--ink);
+  --muted: var(--silk);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--pink);
+  --accent-foreground: var(--ivory);
+  --destructive: var(--red);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.173 0 0 / 12%);
+  --input: oklch(0.173 0 0 / 18%);
+  --ring: var(--lavender);
+  --chart-1: var(--pink);
+  --chart-2: var(--orange);
+  --chart-3: var(--red);
+  --chart-4: var(--lavender);
+  --chart-5: var(--gold);
+  --sidebar: var(--ivory);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--silk);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: oklch(0.173 0 0 / 10%);
+  --sidebar-ring: var(--lavender);
+
+  --shadow-soft: 0 30px 60px -30px oklch(0.173 0 0 / 22%);
+  --shadow-float: 0 18px 40px -24px oklch(0.173 0 0 / 35%);
+  --gradient-butterfly: linear-gradient(
+    100deg,
+    var(--pink),
+    var(--orange) 35%,
+    var(--gold) 60%,
+    var(--lavender)
+  );
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  /* Fine paper grain over the whole canvas */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--pink) 30%, transparent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+/* Small uppercase editorial label */
+@utility label-caps {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Image edges dissolve into the canvas on every side — never a straight cut line.
+   Two soft linear fades are intersected so each edge reaches full transparency. */
+@utility feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* gentler version for small thumbnails */
+@utility feather-sm {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* full-bleed images: fade top and bottom (sides meet the screen edge) */
+@utility feather-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 74%, transparent 100%);
+}
+@utility feather-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 58%, transparent 100%);
+}
+@utility feather-x {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+@utility text-gradient-butterfly {
+  background-image: var(--gradient-butterfly);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Wing beat: the whole silhouette folds around its body axis */
+@keyframes bf-flap {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.22);
+  }
+}
+@utility bf-flap {
+  transform-box: view-box;
+  transform-origin: 150px 150px;
+  animation: bf-flap var(--flap, 0.26s) ease-in-out infinite alternate;
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+@utility animate-sheen {
+  animation: sheen 7s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.06);
+  }
+}
+@utility animate-drift {
+  animation: drift 18s ease-in-out infinite;
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+@utility animate-slow-zoom {
+  animation: slow-zoom 24s ease-in-out infinite alternate;
+}
+
+/* Cinematic intro visibility (set by the inline head script before first paint) */
+.intro-skip .intro-overlay {
+  display: none !important;
+}
+.intro-pending [data-intro-hide] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-flap,
+  .animate-sheen,
+  .animate-drift,
+  .animate-slow-zoom {
+    animation: none !important;
+  }
+}
