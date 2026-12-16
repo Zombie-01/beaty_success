@@ -5,6 +5,8 @@
  */
 export const SITE = {
   name: "Beauty Success",
+  /** canonical origin (cPanel); the old Vercel URL 308-redirects here */
+  url: "https://beautysuccessparis.com",
   city: { en: "Ulaanbaatar, Mongolia", mn: "Улаанбаатар, Монгол Улс" },
   /** from the boutique's own poster (Nov 2026); the old public listing said +976 8811 1533 */
   phone: "+976 7776 8899" as string | null,

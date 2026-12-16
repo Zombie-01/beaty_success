@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS inquiries (
   topic VARCHAR(60) NOT NULL DEFAULT 'general',
   message TEXT NOT NULL,
   language ENUM('en','mn') NOT NULL DEFAULT 'en',
+  handled TINYINT(1) NOT NULL DEFAULT 0,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -39,5 +40,20 @@ CREATE TABLE IF NOT EXISTS brief_files (
   name VARCHAR(200) NOT NULL,
   mime VARCHAR(120) NOT NULL,
   size INT UNSIGNED NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- /admin product edits (price, sale price, hidden, sold out, short text), JSON per slug.
+CREATE TABLE IF NOT EXISTS product_overrides (
+  slug VARCHAR(120) NOT NULL PRIMARY KEY,
+  data LONGTEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Questions asked in the site chat (answer is NULL when the AI was unavailable).
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  question TEXT NOT NULL,
+  answer TEXT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

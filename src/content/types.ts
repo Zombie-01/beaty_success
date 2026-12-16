@@ -30,4 +30,15 @@ export type Product = {
   variants: ProductVariant[];
   /** true = placeholder product; false = real stock supplied by the boutique */
   sample: boolean;
+  /** set from /admin: shown, but cannot be ordered */
+  soldOut?: boolean;
 };
+
+/** Edits made in /admin, stored per product slug in the product_overrides table. */
+export type ProductOverride = {
+  hidden?: boolean | undefined;
+  soldOut?: boolean | undefined;
+  short?: Localized | undefined;
+  variants?: Record<string, { priceMnt: number; compareAtMnt: number | null }> | undefined;
+};
+export type CatalogOverrides = Record<string, ProductOverride>;

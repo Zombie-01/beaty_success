@@ -19,6 +19,22 @@ export const fieldCls =
   "w-full rounded-none border-0 border-b border-foreground/20 bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-foreground/35 focus:border-foreground";
 
 /** Client inquiry form — stored in the cPanel MySQL database (insert-only). */
+/** Spam trap: invisible to people and screen readers; bots that fill it are dropped server-side. */
+export function Honeypot() {
+  return (
+    <input
+      name="website"
+      tabIndex={-1}
+      autoComplete="off"
+      aria-hidden="true"
+      className="absolute -left-[9999px] h-px w-px opacity-0"
+    />
+  );
+}
+
+export const honeypotValue = (form: HTMLFormElement) =>
+  String(new FormData(form).get("website") ?? "") || undefined;
+
 export function InquiryForm() {
   const { t, lang } = useI18n();
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -38,6 +54,7 @@ export function InquiryForm() {
     const v = parsed.data;
     const ok = await submitInquiry({
       data: {
+        website: honeypotValue(e.currentTarget),
         name: v.name,
         email: v.email || null,
         phone: v.phone || null,
@@ -45,7 +62,10 @@ export function InquiryForm() {
         message: v.message,
         language: lang,
       },
-    }).then(() => true, () => false);
+    }).then(
+      () => true,
+      () => false,
+    );
     if (!ok) {
       setStatus("error");
       setError(t("ct.error"));
@@ -64,7 +84,8 @@ export function InquiryForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-8" noValidate>
+    <form onSubmit={onSubmit} className="relative grid gap-8" noValidate>
+      <Honeypot />
       <div className="grid gap-8 sm:grid-cols-2">
         <label className="block">
           <span className="label-caps text-muted-foreground">{t("ct.name")}</span>
@@ -81,7 +102,13 @@ export function InquiryForm() {
         </label>
         <label className="block">
           <span className="label-caps text-muted-foreground">{t("ct.email")}</span>
-          <input name="email" type="email" maxLength={255} autoComplete="email" className={fieldCls} />
+          <input
+            name="email"
+            type="email"
+            maxLength={255}
+            autoComplete="email"
+            className={fieldCls}
+          />
         </label>
         <label className="block">
           <span className="label-caps text-muted-foreground">{t("ct.phone")}</span>
@@ -90,7 +117,13 @@ export function InquiryForm() {
       </div>
       <label className="block">
         <span className="label-caps text-muted-foreground">{t("ct.message")}</span>
-        <textarea name="message" required maxLength={3000} rows={5} className={`${fieldCls} resize-none`} />
+        <textarea
+          name="message"
+          required
+          maxLength={3000}
+          rows={5}
+          className={`${fieldCls} resize-none`}
+        />
       </label>
       {error ? (
         <p className="text-sm text-destructive" role="alert">

@@ -25,14 +25,23 @@ export const Route = createFileRoute("/shop")({
   validateSearch: (s: Record<string, unknown>): ShopSearch => ({
     q: typeof s["q"] === "string" && s["q"] ? s["q"].slice(0, 80) : undefined,
     category:
-      typeof s["category"] === "string" && CAT_IDS.includes(s["category"]) ? (s["category"] as CategoryId) : undefined,
-    family: typeof s["family"] === "string" && FAM_IDS.includes(s["family"]) ? (s["family"] as FamilyId) : undefined,
+      typeof s["category"] === "string" && CAT_IDS.includes(s["category"])
+        ? (s["category"] as CategoryId)
+        : undefined,
+    family:
+      typeof s["family"] === "string" && FAM_IDS.includes(s["family"])
+        ? (s["family"] as FamilyId)
+        : undefined,
     sort: s["sort"] === "price-asc" || s["sort"] === "price-desc" ? s["sort"] : undefined,
   }),
   head: () => ({
     meta: [
       { title: "Shop the Collection — Beauty Success" },
-      { name: "description", content: "Browse women's, men's, unisex and luxury fragrances and gift sets. Search by note or scent family." },
+      {
+        name: "description",
+        content:
+          "Browse women's, men's, unisex and luxury fragrances and gift sets. Search by note or scent family.",
+      },
       { property: "og:title", content: "Shop the Collection — Beauty Success" },
       { property: "og:description", content: "Find the fragrance that tells your story." },
       { property: "og:type", content: "website" },
@@ -47,7 +56,11 @@ function ShopPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/shop" });
   const set = (patch: Partial<ShopSearch>) =>
-    navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true, resetScroll: false });
+    navigate({
+      search: (prev: ShopSearch) => ({ ...prev, ...patch }),
+      replace: true,
+      resetScroll: false,
+    });
 
   const results = useMemo(() => {
     const q = (search.q ?? "").trim().toLowerCase();
@@ -60,7 +73,10 @@ function ShopPage() {
         p.brand,
         p.short.en,
         p.short.mn,
-        ...[...p.notes.top, ...p.notes.heart, ...p.notes.base].flatMap((n) => [n, noteName(n, "mn")]),
+        ...[...p.notes.top, ...p.notes.heart, ...p.notes.base].flatMap((n) => [
+          n,
+          noteName(n, "mn"),
+        ]),
         ...p.families.map((f) => FAMILIES.find((x) => x.id === f)!.label.en),
         ...p.families.map((f) => FAMILIES.find((x) => x.id === f)!.label.mn),
       ]
@@ -68,8 +84,10 @@ function ShopPage() {
         .toLowerCase();
       return hay.includes(q);
     });
-    if (search.sort === "price-asc") list = [...list].sort((a, b) => lowestPrice(a) - lowestPrice(b));
-    if (search.sort === "price-desc") list = [...list].sort((a, b) => lowestPrice(b) - lowestPrice(a));
+    if (search.sort === "price-asc")
+      list = [...list].sort((a, b) => lowestPrice(a) - lowestPrice(b));
+    if (search.sort === "price-desc")
+      list = [...list].sort((a, b) => lowestPrice(b) - lowestPrice(a));
     return list;
   }, [search]);
 
@@ -77,7 +95,9 @@ function ShopPage() {
   const chip = (on: boolean) =>
     cn(
       "label-caps shrink-0 rounded-full px-4 py-2.5 transition-all",
-      on ? "bg-foreground text-background" : "text-foreground/60 hover:bg-foreground/5 hover:text-foreground",
+      on
+        ? "bg-foreground text-background"
+        : "text-foreground/60 hover:bg-foreground/5 hover:text-foreground",
     );
 
   return (
@@ -89,7 +109,10 @@ function ShopPage() {
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <label className="relative block max-w-xl">
               <span className="sr-only">{t("shop.search")}</span>
-              <Search className="pointer-events-none absolute left-0 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" strokeWidth={1.3} />
+              <Search
+                className="pointer-events-none absolute left-0 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
+                strokeWidth={1.3}
+              />
               <input
                 type="search"
                 value={search.q ?? ""}
@@ -102,7 +125,11 @@ function ShopPage() {
               <span className="label-caps text-muted-foreground">{t("shop.sort")}</span>
               <select
                 value={search.sort ?? "featured"}
-                onChange={(e) => set({ sort: e.target.value === "featured" ? undefined : (e.target.value as Sort) })}
+                onChange={(e) =>
+                  set({
+                    sort: e.target.value === "featured" ? undefined : (e.target.value as Sort),
+                  })
+                }
                 className="rounded-full bg-secondary/70 px-4 py-2.5 text-sm outline-none"
               >
                 <option value="featured">{t("shop.sort.featured")}</option>
@@ -113,12 +140,24 @@ function ShopPage() {
           </div>
 
           <div className="mt-8 space-y-4">
-            <div className="no-scrollbar flex gap-1 overflow-x-auto" aria-label={t("shop.category")}>
-              <button type="button" className={chip(!search.category)} onClick={() => set({ category: undefined })}>
+            <div
+              className="no-scrollbar flex gap-1 overflow-x-auto"
+              aria-label={t("shop.category")}
+            >
+              <button
+                type="button"
+                className={chip(!search.category)}
+                onClick={() => set({ category: undefined })}
+              >
                 {t("col.all")}
               </button>
               {CATEGORIES.map((c) => (
-                <button key={c.id} type="button" className={chip(search.category === c.id)} onClick={() => set({ category: search.category === c.id ? undefined : c.id })}>
+                <button
+                  key={c.id}
+                  type="button"
+                  className={chip(search.category === c.id)}
+                  onClick={() => set({ category: search.category === c.id ? undefined : c.id })}
+                >
                   {tr(c.label)}
                 </button>
               ))}
@@ -162,7 +201,11 @@ function ShopPage() {
           ) : (
             <div className="mt-10 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
               {results.map((p, i) => (
-                <ProductCard key={p.slug} product={p} className={i % 4 === 1 || i % 4 === 3 ? "lg:mt-16" : ""} />
+                <ProductCard
+                  key={p.slug}
+                  product={p}
+                  className={i % 4 === 1 || i % 4 === 3 ? "lg:mt-16" : ""}
+                />
               ))}
             </div>
           )}

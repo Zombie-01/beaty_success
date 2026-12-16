@@ -20,8 +20,15 @@ import { Route as GiftsRouteImport } from './routes/gifts'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminBriefsRouteImport } from './routes/admin.briefs'
+import { Route as AdminChatsRouteImport } from './routes/admin.chats'
+import { Route as AdminInquiriesRouteImport } from './routes/admin.inquiries'
+import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
+import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as ApiAdminFileRouteImport } from './routes/api/admin-file'
 import { Route as ApiBriefRouteImport } from './routes/api/brief'
 import { Route as ApiBriefUploadRouteImport } from './routes/api/brief-upload'
@@ -83,6 +90,11 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoryRoute = StoryRouteImport.update({
   id: '/story',
   path: '/story',
@@ -92,6 +104,36 @@ const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBriefsRoute = AdminBriefsRouteImport.update({
+  id: '/briefs',
+  path: '/briefs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminChatsRoute = AdminChatsRouteImport.update({
+  id: '/chats',
+  path: '/chats',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminInquiriesRoute = AdminInquiriesRouteImport.update({
+  id: '/inquiries',
+  path: '/inquiries',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProductsRoute = AdminProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => AdminRoute,
 } as any)
 const ApiAdminFileRoute = ApiAdminFileRouteImport.update({
   id: '/api/admin-file',
@@ -121,7 +163,7 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/black-friday': typeof BlackFridayRoute
   '/brief': typeof BriefRoute
   '/checkout': typeof CheckoutRoute
@@ -131,17 +173,23 @@ export interface FileRoutesByFullPath {
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
+  '/admin/briefs': typeof AdminBriefsRoute
+  '/admin/chats': typeof AdminChatsRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/products': typeof AdminProductsRoute
   '/api/admin-file': typeof ApiAdminFileRoute
   '/api/brief': typeof ApiBriefRoute
   '/api/brief-upload': typeof ApiBriefUploadRoute
   '/api/chat': typeof ApiChatRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/black-friday': typeof BlackFridayRoute
   '/brief': typeof BriefRoute
   '/checkout': typeof CheckoutRoute
@@ -151,18 +199,25 @@ export interface FileRoutesByTo {
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
+  '/admin/briefs': typeof AdminBriefsRoute
+  '/admin/chats': typeof AdminChatsRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/products': typeof AdminProductsRoute
   '/api/admin-file': typeof ApiAdminFileRoute
   '/api/brief': typeof ApiBriefRoute
   '/api/brief-upload': typeof ApiBriefUploadRoute
   '/api/chat': typeof ApiChatRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/black-friday': typeof BlackFridayRoute
   '/brief': typeof BriefRoute
   '/checkout': typeof CheckoutRoute
@@ -172,13 +227,20 @@ export interface FileRoutesById {
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
+  '/admin/briefs': typeof AdminBriefsRoute
+  '/admin/chats': typeof AdminChatsRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/products': typeof AdminProductsRoute
   '/api/admin-file': typeof ApiAdminFileRoute
   '/api/brief': typeof ApiBriefRoute
   '/api/brief-upload': typeof ApiBriefUploadRoute
   '/api/chat': typeof ApiChatRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -194,17 +256,23 @@ export interface FileRouteTypes {
     | '/partners'
     | '/privacy'
     | '/shop'
+    | '/sitemap.xml'
     | '/story'
     | '/terms'
+    | '/admin/briefs'
+    | '/admin/chats'
+    | '/admin/inquiries'
+    | '/admin/orders'
+    | '/admin/products'
     | '/api/admin-file'
     | '/api/brief'
     | '/api/brief-upload'
     | '/api/chat'
     | '/product/$slug'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
     | '/black-friday'
     | '/brief'
     | '/checkout'
@@ -214,13 +282,20 @@ export interface FileRouteTypes {
     | '/partners'
     | '/privacy'
     | '/shop'
+    | '/sitemap.xml'
     | '/story'
     | '/terms'
+    | '/admin/briefs'
+    | '/admin/chats'
+    | '/admin/inquiries'
+    | '/admin/orders'
+    | '/admin/products'
     | '/api/admin-file'
     | '/api/brief'
     | '/api/brief-upload'
     | '/api/chat'
     | '/product/$slug'
+    | '/admin'
   id:
     | '__root__'
     | '/'
@@ -234,18 +309,25 @@ export interface FileRouteTypes {
     | '/partners'
     | '/privacy'
     | '/shop'
+    | '/sitemap.xml'
     | '/story'
     | '/terms'
+    | '/admin/briefs'
+    | '/admin/chats'
+    | '/admin/inquiries'
+    | '/admin/orders'
+    | '/admin/products'
     | '/api/admin-file'
     | '/api/brief'
     | '/api/brief-upload'
     | '/api/chat'
     | '/product/$slug'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   BlackFridayRoute: typeof BlackFridayRoute
   BriefRoute: typeof BriefRoute
   CheckoutRoute: typeof CheckoutRoute
@@ -255,6 +337,7 @@ export interface RootRouteChildren {
   PartnersRoute: typeof PartnersRoute
   PrivacyRoute: typeof PrivacyRoute
   ShopRoute: typeof ShopRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoryRoute: typeof StoryRoute
   TermsRoute: typeof TermsRoute
   ApiAdminFileRoute: typeof ApiAdminFileRoute
@@ -343,6 +426,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/story': {
       id: '/story'
       path: '/story'
@@ -356,6 +446,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/briefs': {
+      id: '/admin/briefs'
+      path: '/briefs'
+      fullPath: '/admin/briefs'
+      preLoaderRoute: typeof AdminBriefsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/chats': {
+      id: '/admin/chats'
+      path: '/chats'
+      fullPath: '/admin/chats'
+      preLoaderRoute: typeof AdminChatsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/inquiries': {
+      id: '/admin/inquiries'
+      path: '/inquiries'
+      fullPath: '/admin/inquiries'
+      preLoaderRoute: typeof AdminInquiriesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/products': {
+      id: '/admin/products'
+      path: '/products'
+      fullPath: '/admin/products'
+      preLoaderRoute: typeof AdminProductsRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/api/admin-file': {
       id: '/api/admin-file'
@@ -395,9 +527,29 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminBriefsRoute: typeof AdminBriefsRoute
+  AdminChatsRoute: typeof AdminChatsRoute
+  AdminInquiriesRoute: typeof AdminInquiriesRoute
+  AdminOrdersRoute: typeof AdminOrdersRoute
+  AdminProductsRoute: typeof AdminProductsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminBriefsRoute: AdminBriefsRoute,
+  AdminChatsRoute: AdminChatsRoute,
+  AdminInquiriesRoute: AdminInquiriesRoute,
+  AdminOrdersRoute: AdminOrdersRoute,
+  AdminProductsRoute: AdminProductsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   BlackFridayRoute: BlackFridayRoute,
   BriefRoute: BriefRoute,
   CheckoutRoute: CheckoutRoute,
@@ -407,6 +559,7 @@ const rootRouteChildren: RootRouteChildren = {
   PartnersRoute: PartnersRoute,
   PrivacyRoute: PrivacyRoute,
   ShopRoute: ShopRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoryRoute: StoryRoute,
   TermsRoute: TermsRoute,
   ApiAdminFileRoute: ApiAdminFileRoute,

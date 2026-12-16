@@ -11,9 +11,7 @@ function clampQty(qty: number) {
 export function addLine(lines: CartLine[], slug: string, variantId: string, qty = 1): CartLine[] {
   const existing = lines.find((l) => l.slug === slug && l.variantId === variantId);
   if (existing) {
-    return lines.map((l) =>
-      l === existing ? { ...l, qty: clampQty(l.qty + qty) } : l,
-    );
+    return lines.map((l) => (l === existing ? { ...l, qty: clampQty(l.qty + qty) } : l));
   }
   const q = clampQty(qty);
   return q > 0 ? [...lines, { slug, variantId, qty: q }] : lines;

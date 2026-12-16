@@ -1,4 +1,12 @@
-import type { CategoryId, FamilyId, Lang, Localized, Product, ProductVariant } from "./types";
+import type {
+  CatalogOverrides,
+  CategoryId,
+  FamilyId,
+  Lang,
+  Localized,
+  Product,
+  ProductVariant,
+} from "./types";
 
 import fallbackImage from "@/assets/products/coffret-papillon.webp";
 
@@ -8,7 +16,13 @@ const IMAGES = import.meta.glob<string>("@/assets/products/real/*.{png,jpg,jpeg,
   import: "default",
 });
 function img(slug: string) {
-  const hit = Object.entries(IMAGES).find(([path]) => path.split("/").pop()!.replace(/\.\w+$/, "") === slug);
+  const hit = Object.entries(IMAGES).find(
+    ([path]) =>
+      path
+        .split("/")
+        .pop()!
+        .replace(/\.\w+$/, "") === slug,
+  );
   return hit ? hit[1] : fallbackImage;
 }
 
@@ -50,7 +64,11 @@ const DEFS: Def[] = [
       en: "Costa Azzurra Eau de Parfum with a travel spray — the Mediterranean coast, boxed.",
       mn: "Costa Azzurra парфюм ус, аяллын жижиг савтай — Газрын дундад тэнгисийн эрэг хайрцагтаа.",
     },
-    notes: { top: ["Lemon", "Fennel"], heart: ["Seaweed", "Myrtle"], base: ["Driftwood", "Oakmoss", "Vanilla"] },
+    notes: {
+      top: ["Lemon", "Fennel"],
+      heart: ["Seaweed", "Myrtle"],
+      base: ["Driftwood", "Oakmoss", "Vanilla"],
+    },
     variants: [v("100 ml + 10 ml", 832000, 1040000)],
   },
   {
@@ -65,7 +83,11 @@ const DEFS: Def[] = [
       en: "Cardamom, kulfi and amber — a warm, edible oriental.",
       mn: "Кардамон, кулфи, хув — дулаан, амттай дорнын үнэр.",
     },
-    notes: { top: ["Cardamom", "Nutmeg", "Mandarin"], heart: ["Kulfi", "Rose", "Orange blossom"], base: ["Sandalwood", "Vanilla", "Amber"] },
+    notes: {
+      top: ["Cardamom", "Nutmeg", "Mandarin"],
+      heart: ["Kulfi", "Rose", "Orange blossom"],
+      base: ["Sandalwood", "Vanilla", "Amber"],
+    },
     variants: [v("100 ml", 718400, 898000), v("50 ml", 520000, 650000)],
   },
   {
@@ -80,7 +102,11 @@ const DEFS: Def[] = [
       en: "Bergamot and black pepper over rose, iris and vanilla.",
       mn: "Бергамот, хар чинжүү, сарнай, цахилдаг, ванилль.",
     },
-    notes: { top: ["Bergamot", "Verbena", "Pink pepper"], heart: ["Rose", "Iris", "Black pepper"], base: ["Vanilla", "Patchouli", "Amber"] },
+    notes: {
+      top: ["Bergamot", "Verbena", "Pink pepper"],
+      heart: ["Rose", "Iris", "Black pepper"],
+      base: ["Vanilla", "Patchouli", "Amber"],
+    },
     variants: [v("100 ml", 718400, 898000)],
   },
   {
@@ -95,7 +121,11 @@ const DEFS: Def[] = [
       en: "Oud Wood Eau de Parfum with a travel spray, in the signature black box.",
       mn: "Oud Wood парфюм ус, аяллын жижиг савтай, хар хайрцагт.",
     },
-    notes: { top: ["Rosewood", "Cardamom", "Sichuan pepper"], heart: ["Oud", "Sandalwood", "Vetiver"], base: ["Tonka bean", "Vanilla", "Amber"] },
+    notes: {
+      top: ["Rosewood", "Cardamom", "Sichuan pepper"],
+      heart: ["Oud", "Sandalwood", "Vetiver"],
+      base: ["Tonka bean", "Vanilla", "Amber"],
+    },
     variants: [v("50 ml + 10 ml", 1160000, 1450000)],
   },
   {
@@ -110,7 +140,11 @@ const DEFS: Def[] = [
       en: "The airy side of Ombré Leather — cardamom, violet leaf and soft leather.",
       mn: "Ombré Leather-ийн хөнгөн хувилбар — кардамон, нил цэцгийн навч, зөөлөн арьс.",
     },
-    notes: { top: ["Cardamom", "Pink pepper"], heart: ["Leather", "Violet leaf"], base: ["Cedarwood", "Moss"] },
+    notes: {
+      top: ["Cardamom", "Pink pepper"],
+      heart: ["Leather", "Violet leaf"],
+      base: ["Cedarwood", "Moss"],
+    },
     variants: [v("50 ml", 455200, 569000)],
   },
   {
@@ -125,7 +159,11 @@ const DEFS: Def[] = [
       en: "Black leather, jasmine and patchouli — desert wind at dusk.",
       mn: "Хар арьс, жасмин, пачули — үдшийн цөлийн салхи.",
     },
-    notes: { top: ["Cardamom"], heart: ["Leather", "Jasmine sambac"], base: ["Patchouli", "Amber", "Moss"] },
+    notes: {
+      top: ["Cardamom"],
+      heart: ["Leather", "Jasmine sambac"],
+      base: ["Patchouli", "Amber", "Moss"],
+    },
     variants: [v("50 ml", 604000, 755000)],
   },
   {
@@ -140,7 +178,11 @@ const DEFS: Def[] = [
       en: "The deepest Ombré Leather — richer leather warmed with benzoin.",
       mn: "Хамгийн гүн Ombré Leather — бензойноор дулаацсан арьсны үнэр.",
     },
-    notes: { top: ["Cardamom", "Pink pepper"], heart: ["Leather", "Jasmine"], base: ["Patchouli", "Benzoin", "Amber"] },
+    notes: {
+      top: ["Cardamom", "Pink pepper"],
+      heart: ["Leather", "Jasmine"],
+      base: ["Patchouli", "Benzoin", "Amber"],
+    },
     variants: [v("50 ml", 680000, 850000)],
   },
   {
@@ -155,7 +197,11 @@ const DEFS: Def[] = [
       en: "Black Orchid in its most opulent form — plum, orchid and incense.",
       mn: "Black Orchid-ийн хамгийн тансаг хэлбэр — чавга, цахирмаа, хүж.",
     },
-    notes: { top: ["Bergamot", "Black truffle"], heart: ["Black orchid", "Plum", "Jasmine"], base: ["Patchouli", "Vanilla", "Incense"] },
+    notes: {
+      top: ["Bergamot", "Black truffle"],
+      heart: ["Black orchid", "Plum", "Jasmine"],
+      base: ["Patchouli", "Vanilla", "Incense"],
+    },
     variants: [v("100 ml", 952000, 1190000), v("50 ml", 600000, 750000)],
   },
   {
@@ -170,7 +216,11 @@ const DEFS: Def[] = [
       en: "The original — dark orchid, black truffle and patchouli.",
       mn: "Анхны хувилбар — бараан цахирмаа, хар мөөг, пачули.",
     },
-    notes: { top: ["Black truffle", "Ylang-ylang", "Bergamot"], heart: ["Black orchid", "Lotus"], base: ["Patchouli", "Vanilla", "Sandalwood"] },
+    notes: {
+      top: ["Black truffle", "Ylang-ylang", "Bergamot"],
+      heart: ["Black orchid", "Lotus"],
+      base: ["Patchouli", "Vanilla", "Sandalwood"],
+    },
     variants: [v("30 ml", 352000, 440000)],
   },
   {
@@ -185,7 +235,11 @@ const DEFS: Def[] = [
       en: "A lighter, brighter Black Orchid for daytime.",
       mn: "Өдөрт зориулсан, илүү хөнгөн, гэгээлэг Black Orchid.",
     },
-    notes: { top: ["Bergamot", "Mandarin"], heart: ["Black orchid", "Jasmine"], base: ["Patchouli", "Sandalwood"] },
+    notes: {
+      top: ["Bergamot", "Mandarin"],
+      heart: ["Black orchid", "Jasmine"],
+      base: ["Patchouli", "Sandalwood"],
+    },
     variants: [v("100 ml", 576000, 720000), v("50 ml", 416000, 520000)],
   },
   {
@@ -200,7 +254,11 @@ const DEFS: Def[] = [
       en: "Honeyed orchid and rose softened with suede and vanilla.",
       mn: "Зөгийн балтай цахирмаа, сарнай — илгэ, ваниллиар зөөлөрсөн.",
     },
-    notes: { top: ["Mandarin", "Honey", "Rum"], heart: ["Black orchid", "Rose", "Jasmine"], base: ["Vanilla", "Myrrh", "Suede"] },
+    notes: {
+      top: ["Mandarin", "Honey", "Rum"],
+      heart: ["Black orchid", "Rose", "Jasmine"],
+      base: ["Vanilla", "Myrrh", "Suede"],
+    },
     variants: [v("100 ml", 716000, 895000)],
   },
   {
@@ -215,7 +273,11 @@ const DEFS: Def[] = [
       en: "Turkish rose and dark coffee over smoky incense.",
       mn: "Туркийн сарнай, бараан кофе, утаат хүж.",
     },
-    notes: { top: ["Saffron", "Pink pepper"], heart: ["Turkish rose", "Coffee"], base: ["Patchouli", "Incense", "Sandalwood"] },
+    notes: {
+      top: ["Saffron", "Pink pepper"],
+      heart: ["Turkish rose", "Coffee"],
+      base: ["Patchouli", "Incense", "Sandalwood"],
+    },
     variants: [v("100 ml", 718400, 898000)],
   },
   {
@@ -230,7 +292,11 @@ const DEFS: Def[] = [
       en: "Soleil Blanc Eau de Parfum with the shimmering body oil.",
       mn: "Soleil Blanc парфюм ус, гялалзсан биеийн тостой.",
     },
-    notes: { top: ["Bergamot", "Cardamom", "Pistachio"], heart: ["Ylang-ylang", "Tuberose", "Jasmine"], base: ["Coconut", "Amber", "Benzoin"] },
+    notes: {
+      top: ["Bergamot", "Cardamom", "Pistachio"],
+      heart: ["Ylang-ylang", "Tuberose", "Jasmine"],
+      base: ["Coconut", "Amber", "Benzoin"],
+    },
     variants: [v("50 ml + 45 ml", 1024000, 1280000)],
   },
   {
@@ -260,7 +326,11 @@ const DEFS: Def[] = [
       en: "Driftwood, seaweed and citrus — a sunlit Italian coastline.",
       mn: "Далайн мод, замаг, цитрус — нарлаг Италийн эрэг.",
     },
-    notes: { top: ["Lemon", "Fennel"], heart: ["Seaweed", "Myrtle", "Cypress"], base: ["Driftwood", "Oakmoss", "Vanilla"] },
+    notes: {
+      top: ["Lemon", "Fennel"],
+      heart: ["Seaweed", "Myrtle", "Cypress"],
+      base: ["Driftwood", "Oakmoss", "Vanilla"],
+    },
     variants: [v("100 ml", 844000, 1055000), v("50 ml", 604000, 755000)],
   },
   {
@@ -275,7 +345,11 @@ const DEFS: Def[] = [
       en: "A deeper, ambery Costa Azzurra — the coast at golden hour.",
       mn: "Илүү гүн, хувлаг Costa Azzurra — орой бүрийн эрэг.",
     },
-    notes: { top: ["Pink pepper", "Lemon"], heart: ["Seaweed", "Lavender"], base: ["Driftwood", "Amber", "Vetiver"] },
+    notes: {
+      top: ["Pink pepper", "Lemon"],
+      heart: ["Seaweed", "Lavender"],
+      base: ["Driftwood", "Amber", "Vetiver"],
+    },
     variants: [v("100 ml", 952000, 1190000), v("50 ml", 572000, 715000)],
   },
   {
@@ -290,7 +364,11 @@ const DEFS: Def[] = [
       en: "Creamy sandalwood and cedar with a warm tonka glow.",
       mn: "Зөөлөн зандан, хуш мод, дулаан тонка.",
     },
-    notes: { top: ["Pink pepper", "Cardamom"], heart: ["Sandalwood", "Cedar"], base: ["Tonka bean", "Ambrette"] },
+    notes: {
+      top: ["Pink pepper", "Cardamom"],
+      heart: ["Sandalwood", "Cedar"],
+      base: ["Tonka bean", "Ambrette"],
+    },
     variants: [v("100 ml", 840000, 1050000), v("50 ml", 600000, 750000)],
   },
   {
@@ -305,7 +383,11 @@ const DEFS: Def[] = [
       en: "Oud washed by the sea — sea salt, seaweed and ambergris.",
       mn: "Далайд угаасан агар — далайн давс, замаг, амбра.",
     },
-    notes: { top: ["Sea salt", "Pink pepper"], heart: ["Seaweed", "Oud"], base: ["Ambergris", "Guaiac wood"] },
+    notes: {
+      top: ["Sea salt", "Pink pepper"],
+      heart: ["Seaweed", "Oud"],
+      base: ["Ambergris", "Guaiac wood"],
+    },
     variants: [v("100 ml", 718400, 898000), v("50 ml", 520000, 650000)],
   },
   {
@@ -320,7 +402,11 @@ const DEFS: Def[] = [
       en: "Iris and praline — Lancôme's signature of happiness.",
       mn: "Цахилдаг, пралине — Lancôme-ийн аз жаргалын үнэр.",
     },
-    notes: { top: ["Blackcurrant", "Pear"], heart: ["Iris", "Jasmine", "Orange blossom"], base: ["Praline", "Vanilla", "Patchouli"] },
+    notes: {
+      top: ["Blackcurrant", "Pear"],
+      heart: ["Iris", "Jasmine", "Orange blossom"],
+      base: ["Praline", "Vanilla", "Patchouli"],
+    },
     variants: [v("30 ml", 296000, 370000)],
   },
   {
@@ -335,7 +421,11 @@ const DEFS: Def[] = [
       en: "A fresh, rosy take on La Vie est Belle.",
       mn: "La Vie est Belle-ийн сэрүүн, сарнайлаг хувилбар.",
     },
-    notes: { top: ["Pink pepper", "Pear"], heart: ["Rose", "Iris"], base: ["Vanilla", "White musk"] },
+    notes: {
+      top: ["Pink pepper", "Pear"],
+      heart: ["Rose", "Iris"],
+      base: ["Vanilla", "White musk"],
+    },
     variants: [v("50 ml", 336000, 420000)],
   },
   {
@@ -350,7 +440,11 @@ const DEFS: Def[] = [
       en: "Lychee, magnolia and ginger — a spicy floral classic.",
       mn: "Личи, магнолия, цагаан гаа — амтлаг цэцгийн сонгодог үнэр.",
     },
-    notes: { top: ["Lychee", "Freesia"], heart: ["Magnolia", "Ginger", "Pepper"], base: ["Jasmine", "Musk", "Amber"] },
+    notes: {
+      top: ["Lychee", "Freesia"],
+      heart: ["Magnolia", "Ginger", "Pepper"],
+      base: ["Jasmine", "Musk", "Amber"],
+    },
     variants: [v("100 ml", 584000, 730000), v("50 ml", 320000, 400000)],
   },
   {
@@ -365,7 +459,11 @@ const DEFS: Def[] = [
       en: "A bold, glowing rose with warm vanilla.",
       mn: "Хүчтэй, гэрэлтсэн сарнай, дулаан ванилль.",
     },
-    notes: { top: ["Pink pepper", "Bergamot"], heart: ["Rose", "Jasmine"], base: ["Vanilla", "Musk"] },
+    notes: {
+      top: ["Pink pepper", "Bergamot"],
+      heart: ["Rose", "Jasmine"],
+      base: ["Vanilla", "Musk"],
+    },
     variants: [v("100 ml", 559200, 699000), v("25 ml", 288000, 360000)],
   },
   {
@@ -380,7 +478,11 @@ const DEFS: Def[] = [
       en: "The gourmand Idôle — rose dipped in golden nectar.",
       mn: "Чихэрлэг Idôle — алтан нектарт дүрсэн сарнай.",
     },
-    notes: { top: ["Pear", "Bergamot"], heart: ["Rose", "Jasmine"], base: ["Vanilla", "Caramel", "Musk"] },
+    notes: {
+      top: ["Pear", "Bergamot"],
+      heart: ["Rose", "Jasmine"],
+      base: ["Vanilla", "Caramel", "Musk"],
+    },
     variants: [v("100 ml", 552000, 690000), v("50 ml", 360000, 450000)],
   },
   {
@@ -410,7 +512,11 @@ const DEFS: Def[] = [
       en: "Sun-warmed florals and amber in an iridescent bottle.",
       mn: "Солонгорсон саванд нарлаг цэцэг, хув.",
     },
-    notes: { top: ["Mandarin", "Bergamot"], heart: ["Orange blossom", "Jasmine"], base: ["Vanilla", "Amber"] },
+    notes: {
+      top: ["Mandarin", "Bergamot"],
+      heart: ["Orange blossom", "Jasmine"],
+      base: ["Vanilla", "Amber"],
+    },
     variants: [v("100 ml", 528000, 660000)],
   },
   {
@@ -425,12 +531,17 @@ const DEFS: Def[] = [
       en: "An intensified iris over praline and vanilla.",
       mn: "Пралине, ваниллийн дээр гүнзгийрсэн цахилдаг.",
     },
-    notes: { top: ["Pear", "Mandarin"], heart: ["Iris", "Orange blossom"], base: ["Praline", "Vanilla", "Patchouli"] },
+    notes: {
+      top: ["Pear", "Mandarin"],
+      heart: ["Iris", "Orange blossom"],
+      base: ["Praline", "Vanilla", "Patchouli"],
+    },
     variants: [v("50 ml", 528000, 660000)],
   },
 ];
 
-export const PRODUCTS: Product[] = DEFS.map((d, i) => ({
+/** The catalogue as written in code, before /admin edits. */
+export const BASE_PRODUCTS: Product[] = DEFS.map((d, i) => ({
   ...d,
   image: img(d.slug),
   // Each product gets its own butterfly pose, spread deterministically across the catalogue.
@@ -439,23 +550,118 @@ export const PRODUCTS: Product[] = DEFS.map((d, i) => ({
   sample: false,
 }));
 
+/**
+ * The live catalogue: BASE_PRODUCTS with the /admin edits applied. Mutated in place by
+ * applyOverrides so every importer sees the same array (root beforeLoad on the server,
+ * the inline window.__BS_CATALOG__ on the client before hydration).
+ */
+export const PRODUCTS: Product[] = [];
+
+export function applyOverrides(o: CatalogOverrides) {
+  const next = BASE_PRODUCTS.filter((p) => !o[p.slug]?.hidden).map((p) => {
+    const e = o[p.slug];
+    if (!e) return p;
+    const short =
+      e.short?.en || e.short?.mn
+        ? { en: e.short.en || p.short.en, mn: e.short.mn || p.short.mn }
+        : p.short;
+    return {
+      ...p,
+      soldOut: !!e.soldOut,
+      short,
+      description: short,
+      variants: p.variants.map((v) => {
+        const ev = e.variants?.[v.id];
+        if (!ev) return v;
+        const { compareAtMnt: _drop, ...rest } = v;
+        return ev.compareAtMnt && ev.compareAtMnt > ev.priceMnt
+          ? { ...rest, priceMnt: ev.priceMnt, compareAtMnt: ev.compareAtMnt }
+          : { ...rest, priceMnt: ev.priceMnt };
+      }),
+    };
+  });
+  PRODUCTS.splice(0, PRODUCTS.length, ...next);
+}
+
+declare global {
+  interface Window {
+    __BS_CATALOG__?: CatalogOverrides;
+  }
+}
+applyOverrides((typeof window !== "undefined" && window.__BS_CATALOG__) || {});
+
 // Notes are stored in English (as the houses publish them); this is the Mongolian display name.
 const NOTE_MN: Record<string, string> = {
-  Amber: "Хув", Ambergris: "Амбра", Ambrette: "Амбретт", Benzoin: "Бензойн", Bergamot: "Бергамот",
-  "Black orchid": "Хар цахирмаа", "Black pepper": "Хар чинжүү", "Black truffle": "Хар трюфель",
-  Blackcurrant: "Хар үхрийн нүд", Caramel: "Карамель", Cardamom: "Кардамон", Cedar: "Хуш мод",
-  Cedarwood: "Хуш мод", Coconut: "Кокос", Coffee: "Кофе", Cypress: "Кипарис", Driftwood: "Далайн мод",
-  Fennel: "Гоньд", Freesia: "Фрезия", Ginger: "Цагаан гаа", Grapefruit: "Грейпфрут", "Guaiac wood": "Гваяк мод",
-  Honey: "Зөгийн бал", Incense: "Хүж", Iris: "Цахилдаг", "Jasmine sambac": "Самбак жасмин", Jasmine: "Жасмин",
-  Kulfi: "Кулфи", Lavender: "Лаванда", Leather: "Арьс", Lemon: "Нимбэг", Lotus: "Бадамлянхуа", Lychee: "Личи",
-  Magnolia: "Магнолия", Mandarin: "Мандарин", Moss: "Хөвд", Musk: "Хүдэр", Myrrh: "Мирра", Myrtle: "Мирт",
-  Nutmeg: "Задь", Oakmoss: "Царсны хөвд", "Orange blossom": "Жүржийн цэцэг", Orris: "Цахилдагийн үндэс",
-  Oud: "Агар мод", Patchouli: "Пачули", Pear: "Лийр", Pepper: "Чинжүү", "Pink pepper": "Ягаан чинжүү",
-  Pistachio: "Пистакио", Plum: "Чавга", Praline: "Пралине", Rose: "Сарнай", Rosewood: "Сарнай мод", Rum: "Ром",
-  Saffron: "Гүргэм", Sage: "Шалфей", Sandalwood: "Зандан мод", "Sea salt": "Далайн давс", Seaweed: "Далайн замаг",
-  "Sichuan pepper": "Сычуань чинжүү", Suede: "Илгэ", "Tonka bean": "Тонка шош", Tuberose: "Туберроз",
-  "Turkish rose": "Туркийн сарнай", Vanilla: "Ванилль", Verbena: "Вербена", Vetiver: "Ветивер",
-  "Violet leaf": "Нил цэцгийн навч", "White musk": "Цагаан хүдэр", "Ylang-ylang": "Иланг-иланг",
+  Amber: "Хув",
+  Ambergris: "Амбра",
+  Ambrette: "Амбретт",
+  Benzoin: "Бензойн",
+  Bergamot: "Бергамот",
+  "Black orchid": "Хар цахирмаа",
+  "Black pepper": "Хар чинжүү",
+  "Black truffle": "Хар трюфель",
+  Blackcurrant: "Хар үхрийн нүд",
+  Caramel: "Карамель",
+  Cardamom: "Кардамон",
+  Cedar: "Хуш мод",
+  Cedarwood: "Хуш мод",
+  Coconut: "Кокос",
+  Coffee: "Кофе",
+  Cypress: "Кипарис",
+  Driftwood: "Далайн мод",
+  Fennel: "Гоньд",
+  Freesia: "Фрезия",
+  Ginger: "Цагаан гаа",
+  Grapefruit: "Грейпфрут",
+  "Guaiac wood": "Гваяк мод",
+  Honey: "Зөгийн бал",
+  Incense: "Хүж",
+  Iris: "Цахилдаг",
+  "Jasmine sambac": "Самбак жасмин",
+  Jasmine: "Жасмин",
+  Kulfi: "Кулфи",
+  Lavender: "Лаванда",
+  Leather: "Арьс",
+  Lemon: "Нимбэг",
+  Lotus: "Бадамлянхуа",
+  Lychee: "Личи",
+  Magnolia: "Магнолия",
+  Mandarin: "Мандарин",
+  Moss: "Хөвд",
+  Musk: "Хүдэр",
+  Myrrh: "Мирра",
+  Myrtle: "Мирт",
+  Nutmeg: "Задь",
+  Oakmoss: "Царсны хөвд",
+  "Orange blossom": "Жүржийн цэцэг",
+  Orris: "Цахилдагийн үндэс",
+  Oud: "Агар мод",
+  Patchouli: "Пачули",
+  Pear: "Лийр",
+  Pepper: "Чинжүү",
+  "Pink pepper": "Ягаан чинжүү",
+  Pistachio: "Пистакио",
+  Plum: "Чавга",
+  Praline: "Пралине",
+  Rose: "Сарнай",
+  Rosewood: "Сарнай мод",
+  Rum: "Ром",
+  Saffron: "Гүргэм",
+  Sage: "Шалфей",
+  Sandalwood: "Зандан мод",
+  "Sea salt": "Далайн давс",
+  Seaweed: "Далайн замаг",
+  "Sichuan pepper": "Сычуань чинжүү",
+  Suede: "Илгэ",
+  "Tonka bean": "Тонка шош",
+  Tuberose: "Туберроз",
+  "Turkish rose": "Туркийн сарнай",
+  Vanilla: "Ванилль",
+  Verbena: "Вербена",
+  Vetiver: "Ветивер",
+  "Violet leaf": "Нил цэцгийн навч",
+  "White musk": "Цагаан хүдэр",
+  "Ylang-ylang": "Иланг-иланг",
 };
 
 export function noteName(note: string, lang: Lang) {
@@ -474,7 +680,9 @@ export function lowestPrice(p: Product) {
 export function saleOff(p: Product) {
   const best = Math.max(
     0,
-    ...p.variants.map((v) => (v.compareAtMnt ? Math.round((1 - v.priceMnt / v.compareAtMnt) * 100) : 0)),
+    ...p.variants.map((v) =>
+      v.compareAtMnt ? Math.round((1 - v.priceMnt / v.compareAtMnt) * 100) : 0,
+    ),
   );
   return best;
 }

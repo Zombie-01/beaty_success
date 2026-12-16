@@ -50,7 +50,8 @@ export function ProductCard({
         <div
           className={cn(
             "relative aspect-[4/5]",
-            !product.sample && "bg-[radial-gradient(ellipse_at_50%_60%,#fff_0%,#f6ece6_70%,#efe0d6_100%)]",
+            !product.sample &&
+              "bg-[radial-gradient(ellipse_at_50%_60%,#fff_0%,#f6ece6_70%,#efe0d6_100%)]",
           )}
         >
           <img
@@ -70,7 +71,9 @@ export function ProductCard({
               {t("col.sample")}
             </span>
           ) : null}
-          {off > 0 ? <SaleRibbon off={off} active={ribbon === "always" ? undefined : hover} /> : null}
+          {off > 0 ? (
+            <SaleRibbon off={off} active={ribbon === "always" ? undefined : hover} />
+          ) : null}
         </div>
       </Link>
 
@@ -111,15 +114,26 @@ export function ProductCard({
         <p className="mt-1 text-xs text-muted-foreground">
           {tr(product.concentration)} · {tr(category.label)}
         </p>
-        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-foreground/75">{tr(product.short)}</p>
+        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-foreground/75">
+          {tr(product.short)}
+        </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <p className="tabular-nums">
-            {multi ? <span className="mr-1 text-xs text-muted-foreground">{t("col.from")}</span> : null}
-            <span className={cn("whitespace-nowrap font-display text-xl", cheapest.compareAtMnt && "text-[#c2410c]")}>
+            {multi ? (
+              <span className="mr-1 text-xs text-muted-foreground">{t("col.from")}</span>
+            ) : null}
+            <span
+              className={cn(
+                "whitespace-nowrap font-display text-xl",
+                cheapest.compareAtMnt && "text-[#c2410c]",
+              )}
+            >
               {formatMNT(lowestPrice(product))}
             </span>
             {cheapest.compareAtMnt ? (
-              <s className="block whitespace-nowrap text-xs text-muted-foreground">{formatMNT(cheapest.compareAtMnt)}</s>
+              <s className="block whitespace-nowrap text-xs text-muted-foreground">
+                {formatMNT(cheapest.compareAtMnt)}
+              </s>
             ) : null}
           </p>
           <div className="flex items-center gap-1">
@@ -130,14 +144,20 @@ export function ProductCard({
             >
               {t("col.view")}
             </Link>
-            <button
-              type="button"
-              onClick={() => add(product.slug, firstVariant.id)}
-              aria-label={`${t("col.add")}: ${product.name} ${firstVariant.label}`}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105"
-            >
-              <Plus className="h-4 w-4" />
-            </button>
+            {product.soldOut ? (
+              <span className="label-caps px-3 text-xs text-foreground/50">
+                {t("product.soldOut")}
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => add(product.slug, firstVariant.id)}
+                aria-label={`${t("col.add")}: ${product.name} ${firstVariant.label}`}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105"
+              >
+                <Plus className="h-4 w-4" />
+              </button>
+            )}
           </div>
         </div>
       </div>

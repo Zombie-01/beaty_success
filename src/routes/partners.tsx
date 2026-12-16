@@ -6,7 +6,7 @@ import { Butterfly } from "@/components/butterfly/Butterfly";
 import { Reveal } from "@/components/motion/Reveal";
 import { WatercolorWash } from "@/components/motion/WatercolorWash";
 import { PageIntro } from "@/components/sections/PageIntro";
-import { fieldCls } from "@/components/sections/InquiryForm";
+import { Honeypot, fieldCls, honeypotValue } from "@/components/sections/InquiryForm";
 import type { DictKey } from "@/content/dictionary";
 import { submitInquiry } from "@/lib/submissions";
 import { useI18n } from "@/lib/i18n";
@@ -99,6 +99,7 @@ function PartnersPage() {
       .join("\n");
     const ok = await submitInquiry({
       data: {
+        website: honeypotValue(e.currentTarget),
         name: v.name,
         email: v.email || null,
         phone: v.phone || null,
@@ -106,7 +107,10 @@ function PartnersPage() {
         message,
         language: lang,
       },
-    }).then(() => true, () => false);
+    }).then(
+      () => true,
+      () => false,
+    );
     if (!ok) {
       setStatus("idle");
       setError(t("ct.error"));
@@ -248,7 +252,8 @@ function PartnersPage() {
             </div>
           ) : (
             <div>
-              <form key={track} onSubmit={onSubmit} className="grid gap-8" noValidate>
+              <form key={track} onSubmit={onSubmit} className="relative grid gap-8" noValidate>
+                <Honeypot />
                 <input type="hidden" name="track" value={track} />
                 <div className="grid gap-8 sm:grid-cols-2">
                   <label className="block">
