@@ -6,10 +6,8 @@ deployment:
     - export APPDIR=/home/beautys1/beaty_success_app
     - export PATH=/home/beautys1/nodevenv/beaty_success_app/22/bin:$PATH
     - cd $REPODIR
-    - corepack enable
-    - corepack prepare pnpm@10.34.5 --activate
-    - pnpm install --frozen-lockfile
-    - pnpm build
+    - npx --yes pnpm@10.34.5 install --frozen-lockfile
+    - npx --yes pnpm@10.34.5 build
     - /bin/mkdir -p $APPDIR/.output
     - /bin/rsync -a --delete $REPODIR/.output/ $APPDIR/.output/
     - /bin/cp $REPODIR/server.cjs $APPDIR/server.cjs
