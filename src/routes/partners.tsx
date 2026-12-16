@@ -8,7 +8,7 @@ import { WatercolorWash } from "@/components/motion/WatercolorWash";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { fieldCls } from "@/components/sections/InquiryForm";
 import type { DictKey } from "@/content/dictionary";
-import { supabase } from "@/integrations/supabase/client";
+import { submitInquiry } from "@/lib/submissions";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/partners")({
@@ -97,15 +97,17 @@ function PartnersPage() {
     ]
       .filter((l) => l !== null)
       .join("\n");
-    const { error: dbError } = await supabase.from("inquiries").insert({
-      name: v.name,
-      email: v.email || null,
-      phone: v.phone || null,
-      topic: v.track,
-      message,
-      language: lang,
-    });
-    if (dbError) {
+    const ok = await submitInquiry({
+      data: {
+        name: v.name,
+        email: v.email || null,
+        phone: v.phone || null,
+        topic: v.track,
+        message,
+        language: lang,
+      },
+    }).then(() => true, () => false);
+    if (!ok) {
       setStatus("idle");
       setError(t("ct.error"));
       return;

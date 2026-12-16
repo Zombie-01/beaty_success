@@ -5,11 +5,11 @@ import { z } from "zod";
 import { Butterfly } from "@/components/butterfly/Butterfly";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { fieldCls } from "@/components/sections/InquiryForm";
-import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/lib/cart";
 import { formatMNT } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import { qpayProvider } from "@/lib/payments/qpay";
+import { submitOrderRequest } from "@/lib/submissions";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -50,23 +50,24 @@ function CheckoutPage() {
     setError(null);
     setStatus("sending");
     const v = parsed.data;
-    const { error: dbError } = await supabase.from("order_requests").insert({
-      customer_name: v.name,
-      phone: v.phone,
-      email: v.email || null,
-      delivery_address: v.address || null,
-      notes: v.notes || null,
-      items: lines.map((l) => ({
-        slug: l.slug,
-        name: l.product.name,
-        variant: l.variantLabel,
-        qty: l.qty,
-        unit_price_mnt: l.unitPrice,
-      })),
-      subtotal_mnt: subtotal,
-      payment_method: "pending",
-    });
-    if (dbError) {
+    const ok = await submitOrderRequest({
+      data: {
+        customer_name: v.name,
+        phone: v.phone,
+        email: v.email || null,
+        delivery_address: v.address || null,
+        notes: v.notes || null,
+        items: lines.map((l) => ({
+          slug: l.slug,
+          name: l.product.name,
+          variant: l.variantLabel,
+          qty: l.qty,
+          unit_price_mnt: l.unitPrice,
+        })),
+        subtotal_mnt: subtotal,
+      },
+    }).then(() => true, () => false);
+    if (!ok) {
       setStatus("error");
       setError(t("co.error"));
       return;

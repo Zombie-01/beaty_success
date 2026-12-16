@@ -2,8 +2,8 @@ import { useState, type FormEvent } from "react";
 import { z } from "zod";
 
 import { Butterfly } from "@/components/butterfly/Butterfly";
-import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
+import { submitInquiry } from "@/lib/submissions";
 
 const schema = z
   .object({
@@ -18,7 +18,7 @@ const schema = z
 export const fieldCls =
   "w-full rounded-none border-0 border-b border-foreground/20 bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-foreground/35 focus:border-foreground";
 
-/** Client inquiry form — stored securely in Lovable Cloud (insert-only for visitors). */
+/** Client inquiry form — stored in the cPanel MySQL database (insert-only). */
 export function InquiryForm() {
   const { t, lang } = useI18n();
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -36,15 +36,17 @@ export function InquiryForm() {
     setError(null);
     setStatus("sending");
     const v = parsed.data;
-    const { error: dbError } = await supabase.from("inquiries").insert({
-      name: v.name,
-      email: v.email || null,
-      phone: v.phone || null,
-      topic: v.topic,
-      message: v.message,
-      language: lang,
-    });
-    if (dbError) {
+    const ok = await submitInquiry({
+      data: {
+        name: v.name,
+        email: v.email || null,
+        phone: v.phone || null,
+        topic: v.topic,
+        message: v.message,
+        language: lang,
+      },
+    }).then(() => true, () => false);
+    if (!ok) {
       setStatus("error");
       setError(t("ct.error"));
       return;
