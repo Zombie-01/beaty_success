@@ -15,4 +15,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Self-hosted cPanel (Passenger + Node 22): Nitro Node server, not Cloudflare Workers.
+  nitro: {
+    preset: "node_server",
+  },
 });

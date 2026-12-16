@@ -1,7 +1,16 @@
-
 ---
+# Build in the Git repo; run Passenger from beaty_success_app (do not copy source there).
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/beautys1/repositories/beaty_success_app
-    - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -R . $DEPLOYPATH
+    - export REPODIR=/home/beautys1/repositories/beaty_success
+    - export APPDIR=/home/beautys1/beaty_success_app
+    - export PATH=/home/beautys1/nodevenv/beaty_success_app/22/bin:$PATH
+    - cd $REPODIR
+    - corepack enable
+    - corepack prepare pnpm@10.34.5 --activate
+    - pnpm install --frozen-lockfile
+    - pnpm build
+    - /bin/mkdir -p $APPDIR/.output
+    - /bin/rsync -a --delete $REPODIR/.output/ $APPDIR/.output/
+    - /bin/mkdir -p $APPDIR/tmp
+    - /usr/bin/touch $APPDIR/tmp/restart.txt
