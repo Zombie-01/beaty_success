@@ -12,6 +12,6 @@ deployment:
     - pnpm build
     - /bin/mkdir -p $APPDIR/.output
     - /bin/rsync -a --delete $REPODIR/.output/ $APPDIR/.output/
-    - /bin/cp $REPODIR/app.cjs $APPDIR/app.cjs
+    - /bin/cp $REPODIR/server.cjs $APPDIR/server.cjs
     - /bin/mkdir -p $APPDIR/tmp
     - /usr/bin/touch $APPDIR/tmp/restart.txt
