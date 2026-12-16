@@ -23,3 +23,21 @@ CREATE TABLE IF NOT EXISTS order_requests (
   status VARCHAR(30) NOT NULL DEFAULT 'requested',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- /brief submissions. files = [{id, name, group}] referencing brief_files.
+CREATE TABLE IF NOT EXISTS brief_submissions (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  answers LONGTEXT NOT NULL,
+  files LONGTEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- /brief uploads. The bytes live on disk at <UPLOAD_DIR>/<id>.
+CREATE TABLE IF NOT EXISTS brief_files (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  grp VARCHAR(40) NOT NULL,
+  name VARCHAR(200) NOT NULL,
+  mime VARCHAR(120) NOT NULL,
+  size INT UNSIGNED NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

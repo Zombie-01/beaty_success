@@ -314,6 +314,17 @@ export const en = {
   "brief.sending": "Sending…",
   "brief.done": "Thank you — received. You can edit and send again at any time.",
   "brief.error": "Could not send. Check your connection and try again.",
+  // back office (/admin)
+  "admin.title": "Submissions",
+  "admin.key": "Admin key",
+  "admin.login": "Log in",
+  "admin.wrong": "Wrong key.",
+  "admin.logout": "Log out",
+  "admin.briefs": "Website briefs",
+  "admin.files": "Brief uploads",
+  "admin.inquiries": "Inquiries",
+  "admin.orders": "Order requests",
+  "admin.empty": "Nothing yet.",
 } as const;
 
 export type DictKey = keyof typeof en;
@@ -613,4 +624,15 @@ export const mn: Record<DictKey, string> = {
   "brief.sending": "Илгээж байна…",
   "brief.done": "Баярлалаа, хүлээж авлаа. Хүссэн үедээ засаад дахин илгээж болно.",
   "brief.error": "Илгээж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу.",
+  // back office (/admin)
+  "admin.title": "Ирсэн мэдээлэл",
+  "admin.key": "Админ түлхүүр",
+  "admin.login": "Нэвтрэх",
+  "admin.wrong": "Түлхүүр буруу байна.",
+  "admin.logout": "Гарах",
+  "admin.briefs": "Вэбсайтын бриф",
+  "admin.files": "Брифт хавсаргасан файлууд",
+  "admin.inquiries": "Холбоо барих хүсэлтүүд",
+  "admin.orders": "Захиалгын хүсэлтүүд",
+  "admin.empty": "Одоогоор алга.",
 };

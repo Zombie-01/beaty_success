@@ -50,7 +50,15 @@ export const submitOrderRequest = createServerFn({ method: "POST" })
     const { db } = await import("./db.server");
     await db().execute(
       "INSERT INTO order_requests (customer_name, phone, email, delivery_address, notes, items, subtotal_mnt) VALUES (?, ?, ?, ?, ?, ?, ?)",
-      [d.customer_name, d.phone, d.email, d.delivery_address, d.notes, JSON.stringify(d.items), d.subtotal_mnt],
+      [
+        d.customer_name,
+        d.phone,
+        d.email,
+        d.delivery_address,
+        d.notes,
+        JSON.stringify(d.items),
+        d.subtotal_mnt,
+      ],
     );
     return { ok: true };
   });

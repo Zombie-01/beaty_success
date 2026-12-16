@@ -15,3 +15,18 @@ export function db() {
   });
   return pool;
 }
+
+// /brief uploads are stored on the server's disk (Passenger runs with cwd = app root).
+export function uploadDir() {
+  return process.env["UPLOAD_DIR"] || `${process.cwd()}/uploads`;
+}
+
+/** MariaDB returns JSON/LONGTEXT columns as strings; MySQL 8 returns parsed JSON. */
+export function json<T>(v: unknown, fallback: T): T {
+  if (typeof v !== "string") return (v as T) ?? fallback;
+  try {
+    return JSON.parse(v) as T;
+  } catch {
+    return fallback;
+  }
+}

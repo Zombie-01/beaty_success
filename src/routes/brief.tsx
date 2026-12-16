@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { upload } from "@vercel/blob/client";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { fieldCls } from "@/components/sections/InquiryForm";
@@ -19,7 +18,7 @@ export const Route = createFileRoute("/brief")({
   component: BriefPage,
 });
 
-type FileRef = { url: string; name: string; group: string };
+type FileRef = { id: string; name: string; group: string };
 const DRAFT = "bs-brief-draft";
 
 function BriefPage() {
@@ -36,7 +35,8 @@ function BriefPage() {
       const d = JSON.parse(localStorage.getItem(DRAFT) ?? "null");
       if (d) {
         setAnswers(d.answers ?? {});
-        setFiles(d.files ?? []);
+        // Drafts from the old Vercel Blob version carry `url`, not `id`: drop those.
+        setFiles((d.files ?? []).filter((f: Partial<FileRef>) => f.id));
       }
     } catch {
       /* ignore */
@@ -63,13 +63,14 @@ function BriefPage() {
     for (const file of Array.from(list)) {
       setBusy(file.name);
       try {
-        const b = await upload(`brief/files/${group}/${file.name}`, file, {
-          access: "public",
-          handleUploadUrl: "/api/brief-upload",
-          clientPayload: k,
-          multipart: file.size > 8 * 1024 * 1024,
+        const q = new URLSearchParams({ group, name: file.name });
+        const res = await fetch(`/api/brief-upload?${q}`, {
+          method: "POST",
+          headers: { "x-brief-key": k, "content-type": file.type || "application/octet-stream" },
+          body: file,
         });
-        next = [...next, { url: b.url, name: file.name, group }];
+        if (!res.ok) throw new Error(String(res.status));
+        next = [...next, (await res.json()) as FileRef];
         setFiles(next);
         persist(answers, next);
       } catch {
@@ -194,18 +195,10 @@ function BriefPage() {
                   {mine.length ? (
                     <ul className="flex flex-wrap gap-3">
                       {mine.map((f) => (
-                        <li key={f.url} className="w-20 text-[11px] break-all text-foreground/60">
-                          {/\.(png|jpe?g|webp|gif|svg|avif)$/i.test(f.name) ? (
-                            <img
-                              src={f.url}
-                              alt=""
-                              className="mb-1 size-20 border border-foreground/10 object-cover"
-                            />
-                          ) : (
-                            <span className="mb-1 grid size-20 place-items-center border border-foreground/10 uppercase">
-                              {f.name.split(".").pop()}
-                            </span>
-                          )}
+                        <li key={f.id} className="w-20 text-[11px] break-all text-foreground/60">
+                          <span className="mb-1 grid size-20 place-items-center border border-foreground/10 uppercase">
+                            {f.name.split(".").pop()}
+                          </span>
                           {f.name}
                         </li>
                       ))}
