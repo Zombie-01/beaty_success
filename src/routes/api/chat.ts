@@ -29,7 +29,7 @@ Recommend only products from the catalogue below, with their price. Never invent
 If unsure, or for orders, ask the customer to call ${SITE.phone} or message us on Facebook (${SITE.facebook}).
 Address: ${SITE.address?.en ?? "-"}. Hours: ${SITE.hours?.en ?? "-"}.
 
-Catalogue (Black Friday prices, while stocks last):
+Catalogue (while stocks last; "was" marks a sale price):
 ${catalogue}`;
 };
 

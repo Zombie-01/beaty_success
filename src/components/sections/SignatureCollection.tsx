@@ -15,7 +15,7 @@ export function SignatureCollection() {
   const { t, tr } = useI18n();
   const [cat, setCat] = useState<CategoryId | "all">("all");
   const track = useRef<HTMLDivElement>(null);
-  const items = cat === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === cat);
+  const items = (cat === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === cat)).slice(0, 24);
 
   const scrollBy = (dir: 1 | -1) => {
     const el = track.current;

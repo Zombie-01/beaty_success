@@ -10,7 +10,11 @@ export const Route = createFileRoute("/gifts")({
   head: () => ({
     meta: [
       { title: "Gift Collection — Beauty Success" },
-      { name: "description", content: "Fragrance gifts for birthdays, Tsagaan Sar, weddings and every moment worth remembering." },
+      {
+        name: "description",
+        content:
+          "Fragrance gifts for birthdays, Tsagaan Sar, weddings and every moment worth remembering.",
+      },
       { property: "og:title", content: "Gift Collection — Beauty Success" },
       { property: "og:description", content: "Give a memory: fragrances chosen for giving." },
       { property: "og:type", content: "website" },
@@ -25,7 +29,7 @@ function GiftsPage() {
   const gifts = [
     ...PRODUCTS.filter((p) => p.category === "gifts" || p.category === "luxury"),
     ...PRODUCTS.filter((p) => p.category !== "gifts" && p.category !== "luxury"),
-  ];
+  ].slice(0, 24);
   return (
     <>
       <PageIntro title={t("gifts.title")} sub={t("gifts.sub")} colors={["#F4B72B", "#E64B91"]} />

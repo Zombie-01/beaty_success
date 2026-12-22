@@ -1,13 +1,6 @@
-import type {
-  CatalogOverrides,
-  CategoryId,
-  FamilyId,
-  Lang,
-  Localized,
-  Product,
-  ProductVariant,
-} from "./types";
+import type { CatalogOverrides, CategoryId, FamilyId, Lang, Localized, Product } from "./types";
 
+import { type Def, EDP, EDT, PARFUM, SET, STOCK_DEFS, v } from "./products-stock";
 import fallbackImage from "@/assets/products/coffret-papillon.webp";
 
 // Official packshots live in src/assets/products/real/<slug>.<ext>; any extension works.
@@ -26,31 +19,8 @@ function img(slug: string) {
   return hit ? hit[1] : fallbackImage;
 }
 
-/** label, sale price, original price (MNT) — prices from the Black Friday posters */
-function v(label: string, priceMnt: number, compareAtMnt?: number): ProductVariant {
-  const id = label.replace(/\D+/g, "") || "set";
-  return compareAtMnt ? { id, label, priceMnt, compareAtMnt } : { id, label, priceMnt };
-}
-
-const EDP: Localized = { en: "Eau de Parfum", mn: "Парфюм ус" };
-const EDT: Localized = { en: "Eau de Toilette", mn: "Туалетны ус" };
-const PARFUM: Localized = { en: "Parfum", mn: "Парфюм" };
-const SET: Localized = { en: "Eau de Parfum set", mn: "Парфюм усны багц" };
-
-type Def = {
-  slug: string;
-  name: string;
-  brand: "Tom Ford" | "Lancôme";
-  concentration: Localized;
-  category: CategoryId;
-  families: FamilyId[];
-  butterfly: [string, string];
-  short: Localized;
-  notes: Product["notes"];
-  variants: ProductVariant[];
-};
-
 // Note pyramids are condensed from the houses' published notes — verify before launch.
+// The posters' Black Friday sale prices; everything else in stock is in products-stock.ts.
 const DEFS: Def[] = [
   {
     slug: "tf-costa-azzurra-set",
@@ -145,7 +115,7 @@ const DEFS: Def[] = [
       heart: ["Leather", "Violet leaf"],
       base: ["Cedarwood", "Moss"],
     },
-    variants: [v("50 ml", 455200, 569000)],
+    variants: [v("100 ml", 785000), v("50 ml", 455200, 569000)],
   },
   {
     slug: "tf-ombre-leather-edp",
@@ -164,7 +134,7 @@ const DEFS: Def[] = [
       heart: ["Leather", "Jasmine sambac"],
       base: ["Patchouli", "Amber", "Moss"],
     },
-    variants: [v("50 ml", 604000, 755000)],
+    variants: [v("100 ml", 1055000), v("50 ml", 604000, 755000)],
   },
   {
     slug: "tf-ombre-leather-parfum",
@@ -183,7 +153,7 @@ const DEFS: Def[] = [
       heart: ["Leather", "Jasmine"],
       base: ["Patchouli", "Benzoin", "Amber"],
     },
-    variants: [v("50 ml", 680000, 850000)],
+    variants: [v("100 ml", 1190000), v("50 ml", 680000, 850000)],
   },
   {
     slug: "tf-black-orchid-parfum",
@@ -259,7 +229,7 @@ const DEFS: Def[] = [
       heart: ["Black orchid", "Rose", "Jasmine"],
       base: ["Vanilla", "Myrrh", "Suede"],
     },
-    variants: [v("100 ml", 716000, 895000)],
+    variants: [v("100 ml", 716000, 895000), v("50 ml", 650000)],
   },
   {
     slug: "tf-cafe-rose",
@@ -464,7 +434,7 @@ const DEFS: Def[] = [
       heart: ["Rose", "Jasmine"],
       base: ["Vanilla", "Musk"],
     },
-    variants: [v("100 ml", 559200, 699000), v("25 ml", 288000, 360000)],
+    variants: [v("100 ml", 559200, 699000), v("50 ml", 480000), v("25 ml", 288000, 360000)],
   },
   {
     slug: "lc-idole-nectar",
@@ -517,7 +487,7 @@ const DEFS: Def[] = [
       heart: ["Orange blossom", "Jasmine"],
       base: ["Vanilla", "Amber"],
     },
-    variants: [v("100 ml", 528000, 660000)],
+    variants: [v("100 ml", 528000, 660000), v("50 ml", 400000)],
   },
   {
     slug: "lc-la-vie-est-belle-iris-absolu",
@@ -538,6 +508,7 @@ const DEFS: Def[] = [
     },
     variants: [v("50 ml", 528000, 660000)],
   },
+  ...STOCK_DEFS,
 ];
 
 /** The catalogue as written in code, before /admin edits. */
@@ -662,6 +633,70 @@ const NOTE_MN: Record<string, string> = {
   "Violet leaf": "Нил цэцгийн навч",
   "White musk": "Цагаан хүдэр",
   "Ylang-ylang": "Иланг-иланг",
+  Neroli: "Нероли",
+  "Bitter orange": "Гашуун жүрж",
+  "Clary sage": "Мускат шалфей",
+  Mint: "Гаа",
+  Ambroxan: "Амброксан",
+  Toffee: "Тоффи",
+  "Amber wood": "Хувлаг мод",
+  Orchid: "Цахирмаа",
+  Aldehydes: "Альдегид",
+  Lily: "Сараана",
+  "Green mandarin": "Ногоон мандарин",
+  Cherry: "Интоор",
+  Geranium: "Герань",
+  Juniper: "Арц",
+  "Fir balsam": "Гацуурын бальзам",
+  "Woody notes": "Модлог нот",
+  Rosemary: "Розмарин",
+  "Marine notes": "Далайн нот",
+  Peony: "Цээнэ",
+  "Brown sugar": "Бор элсэн чихэр",
+  Labdanum: "Лабданум",
+  Citrus: "Цитрус",
+  Raspberry: "Бөөрөлзгөнө",
+  Gardenia: "Гардени",
+  "Black tea": "Хар цай",
+  "Green tea": "Ногоон цай",
+  Osmanthus: "Османтус",
+  Basil: "Базилик",
+  Mastic: "Мастик",
+  Seringa: "Серинга",
+  Galbanum: "Гальбанум",
+  "Tiger liana": "Барс лиана",
+  Cinnamon: "Шанц",
+  Rhubarb: "Гишүүнэ",
+  Orange: "Жүрж",
+  "Green apple": "Ногоон алим",
+  Mimosa: "Мимоза",
+  "Maple wood": "Агч мод",
+  Clove: "Лиш",
+  Cucumber: "Өргөст хэмх",
+  "Water hyacinth": "Усны гиацинт",
+  Primrose: "Примула",
+  Coriander: "Кориандр",
+  Petitgrain: "Петигрейн",
+  Tobacco: "Тамхины навч",
+  "Lily of the valley": "Хонхон цэцэг",
+  Heliotrope: "Гелиотроп",
+  Chestnut: "Туулайн бөөр",
+  "Peru balsam": "Перугийн бальзам",
+  Cashmeran: "Кашмеран",
+  "Soap bubbles": "Савангийн хөөс",
+  "Carrot seed": "Луувангийн үр",
+  Cypriol: "Циприол",
+  "Pine needle": "Нарсны шилмүүс",
+  Davana: "Давана",
+  "Tomato leaf": "Улаан лоолийн навч",
+  "Bitter almond": "Гашуун бүйлс",
+  Angelica: "Ангелика",
+  Madeleine: "Мадлен бялуу",
+  "Red apple": "Улаан алим",
+  Moonflower: "Сарны цэцэг",
+  Frangipani: "Франжипани",
+  Pimento: "Пимент",
+  "Almond blossom": "Бүйлсний цэцэг",
 };
 
 export function noteName(note: string, lang: Lang) {
