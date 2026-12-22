@@ -173,7 +173,7 @@ const DEFS: Def[] = [
       heart: ["Black orchid", "Plum", "Jasmine"],
       base: ["Patchouli", "Vanilla", "Incense"],
     },
-    variants: [v("100 ml", 952000, 1190000), v("50 ml", 600000, 750000)],
+    variants: [v("100 ml", 952000, 1190000), v("50 ml", 680000, 850000)],
   },
   {
     slug: "tf-black-orchid-edp",
