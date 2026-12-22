@@ -1,5 +1,6 @@
 import type { CatalogOverrides, CategoryId, FamilyId, Lang, Localized, Product } from "./types";
 
+import { BEAUTY_DEFS } from "./products-beauty";
 import { type Def, EDP, EDT, PARFUM, SET, STOCK_DEFS, v } from "./products-stock";
 import fallbackImage from "@/assets/products/coffret-papillon.webp";
 
@@ -509,6 +510,7 @@ const DEFS: Def[] = [
     variants: [v("50 ml", 528000, 660000)],
   },
   ...STOCK_DEFS,
+  ...BEAUTY_DEFS,
 ];
 
 /** The catalogue as written in code, before /admin edits. */
@@ -727,6 +729,9 @@ export const CATEGORIES: { id: CategoryId; label: Localized }[] = [
   { id: "men", label: { en: "Men's Fragrances", mn: "Эрэгтэй үнэртэн" } },
   { id: "unisex", label: { en: "Unisex Fragrances", mn: "Юнисекс үнэртэн" } },
   { id: "luxury", label: { en: "Luxury Collections", mn: "Тансаг цуглуулга" } },
+  { id: "makeup", label: { en: "Makeup", mn: "Нүүр будаг" } },
+  { id: "skincare", label: { en: "Skincare", mn: "Арьс арчилгаа" } },
+  { id: "bath", label: { en: "Body & Hair", mn: "Бие, үс арчилгаа" } },
   { id: "gifts", label: { en: "Gift Sets", mn: "Бэлгийн багц" } },
 ];
 

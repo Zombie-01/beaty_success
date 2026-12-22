@@ -29,7 +29,7 @@ export function ProductCard({
   const { add } = useCart();
   const [hover, setHover] = useState(false);
   const category = CATEGORIES.find((c) => c.id === product.category)!;
-  const family = getFamily(product.families[0] ?? "floral");
+  const family = product.families[0] ? getFamily(product.families[0]) : null;
   const firstVariant = product.variants[0]!;
   const multi = product.variants.length > 1;
   const cheapest = product.variants.reduce((a, b) => (b.priceMnt < a.priceMnt ? b : a));
@@ -102,8 +102,8 @@ export function ProductCard({
         <div className="flex items-center gap-2 text-muted-foreground">
           <span className="label-caps">{product.brand}</span>
           <span aria-hidden>·</span>
-          <span className="label-caps" style={{ color: family.colors[0] }}>
-            {tr(family.label)}
+          <span className="label-caps" style={{ color: family?.colors[0] ?? product.butterfly[0] }}>
+            {tr(family?.label ?? category.label)}
           </span>
         </div>
         <h3 className="mt-2 font-display text-[1.9rem] leading-none">
@@ -112,7 +112,8 @@ export function ProductCard({
           </Link>
         </h3>
         <p className="mt-1 text-xs text-muted-foreground">
-          {tr(product.concentration)} · {tr(category.label)}
+          {tr(product.concentration)}
+          {family ? ` · ${tr(category.label)}` : null}
         </p>
         <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-foreground/75">
           {tr(product.short)}

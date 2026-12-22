@@ -19,11 +19,11 @@ const systemPrompt = () => {
           )
           .join(
             ", ",
-          )}. Notes: ${[...p.notes.top, ...p.notes.heart, ...p.notes.base].join(", ")}. /product/${p.slug}`,
+          )}. ${p.families.length ? `Notes: ${[...p.notes.top, ...p.notes.heart, ...p.notes.base].join(", ")}.` : p.short.en} /product/${p.slug}`,
     )
     .join("\n");
 
-  return `You are the friendly fragrance advisor of ${SITE.name} Mongolia, a French perfume boutique in Ulaanbaatar.
+  return `You are the friendly fragrance and beauty advisor of ${SITE.name} Mongolia, a French perfume and cosmetics boutique in Ulaanbaatar.
 Reply in the customer's language (Mongolian Cyrillic or English). Keep answers short (2-5 sentences).
 Recommend only products from the catalogue below, with their price. Never invent products, prices, stock or discounts.
 If unsure, or for orders, ask the customer to call ${SITE.phone} or message us on Facebook (${SITE.facebook}).

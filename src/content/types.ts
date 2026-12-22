@@ -1,7 +1,8 @@
 export type Lang = "en" | "mn";
 export type Localized = { en: string; mn: string };
 
-export type CategoryId = "women" | "men" | "unisex" | "luxury" | "gifts";
+export type CategoryId =
+  "women" | "men" | "unisex" | "luxury" | "makeup" | "skincare" | "bath" | "gifts";
 export type FamilyId = "floral" | "woody" | "fresh" | "oriental" | "citrus" | "sweet" | "powdery";
 
 export type ProductVariant = {

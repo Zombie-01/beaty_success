@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import { Butterfly } from "@/components/butterfly/Butterfly";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -18,7 +18,9 @@ type ShopSearch = {
   sort?: Sort | undefined;
 };
 
+const BEAUTY: CategoryId[] = ["makeup", "skincare", "bath"];
 const CAT_IDS = CATEGORIES.map((c) => c.id) as string[];
+const PAGE = 48;
 const FAM_IDS = FAMILIES.map((f) => f.id) as string[];
 
 export const Route = createFileRoute("/shop")({
@@ -40,7 +42,7 @@ export const Route = createFileRoute("/shop")({
       {
         name: "description",
         content:
-          "Browse women's, men's, unisex and luxury fragrances and gift sets. Search by note or scent family.",
+          "Browse fragrances, makeup, skincare, body care and gift sets. Search by brand, note or scent family.",
       },
       { property: "og:title", content: "Shop the Collection — Beauty Success" },
       { property: "og:description", content: "Find the fragrance that tells your story." },
@@ -62,6 +64,11 @@ function ShopPage() {
       resetScroll: false,
     });
 
+  const [more, setMore] = useState({ key: "", pages: 1 });
+  const key = JSON.stringify(search);
+  // a new search starts from the first page again
+  const shown = PAGE * (more.key === key ? more.pages : 1);
+
   const results = useMemo(() => {
     const q = (search.q ?? "").trim().toLowerCase();
     let list = PRODUCTS.filter((p) => {
@@ -71,6 +78,8 @@ function ShopPage() {
       const hay = [
         p.name,
         p.brand,
+        p.concentration.en,
+        p.concentration.mn,
         p.short.en,
         p.short.mn,
         ...[...p.notes.top, ...p.notes.heart, ...p.notes.base].flatMap((n) => [
@@ -156,13 +165,25 @@ function ShopPage() {
                   key={c.id}
                   type="button"
                   className={chip(search.category === c.id)}
-                  onClick={() => set({ category: search.category === c.id ? undefined : c.id })}
+                  onClick={() =>
+                    set({
+                      category: search.category === c.id ? undefined : c.id,
+                      // makeup and care have no scent family
+                      ...(BEAUTY.includes(c.id) ? { family: undefined } : {}),
+                    })
+                  }
                 >
                   {tr(c.label)}
                 </button>
               ))}
             </div>
-            <div className="no-scrollbar flex gap-1 overflow-x-auto" aria-label={t("shop.family")}>
+            <div
+              className={cn(
+                "no-scrollbar flex gap-1 overflow-x-auto",
+                search.category && BEAUTY.includes(search.category) && "hidden",
+              )}
+              aria-label={t("shop.family")}
+            >
               {FAMILIES.map((f) => (
                 <button
                   key={f.id}
@@ -200,7 +221,7 @@ function ShopPage() {
             </div>
           ) : (
             <div className="mt-10 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
-              {results.map((p, i) => (
+              {results.slice(0, shown).map((p, i) => (
                 <ProductCard
                   key={p.slug}
                   product={p}
@@ -209,6 +230,17 @@ function ShopPage() {
               ))}
             </div>
           )}
+          {results.length > shown ? (
+            <div className="mt-20 text-center">
+              <button
+                type="button"
+                onClick={() => setMore({ key, pages: shown / PAGE + 1 })}
+                className="label-caps rounded-full bg-foreground px-8 py-4 text-background"
+              >
+                {t("shop.more")}
+              </button>
+            </div>
+          ) : null}
         </div>
       </section>
     </>

@@ -80,9 +80,17 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
   const variant = product.variants.find((v) => v.id === variantId) ?? product.variants[0]!;
   const category = CATEGORIES.find((c) => c.id === product.category)!;
+  const isScent = product.families.length > 0;
+  const sameType = (p: typeof product) => p.concentration.en === product.concentration.en;
   const related = PRODUCTS.filter(
-    (p) => p.slug !== product.slug && p.families.some((f) => product.families.includes(f)),
-  ).slice(0, 4);
+    (p) =>
+      p.slug !== product.slug &&
+      (isScent
+        ? p.families.some((f) => product.families.includes(f))
+        : p.category === product.category),
+  )
+    .sort((a, b) => (isScent ? 0 : Number(sameType(b)) - Number(sameType(a))))
+    .slice(0, 4);
 
   return (
     <>
@@ -161,36 +169,40 @@ function ProductPage() {
                 {tr(product.description)}
               </p>
 
-              <div className="mt-10">
-                <p className="label-caps text-muted-foreground">{t("p.notes")}</p>
-                <dl className="mt-4 grid grid-cols-3 gap-4">
-                  {(["top", "heart", "base"] as const).map((k) => (
-                    <div key={k}>
-                      <dt
-                        className="font-display text-lg italic"
-                        style={{ color: product.butterfly[0] }}
-                      >
-                        {t(k === "top" ? "p.top" : k === "heart" ? "p.heart" : "p.base")}
-                      </dt>
-                      <dd className="mt-1 text-sm text-foreground/75">
-                        {product.notes[k].map((n) => noteName(n, lang)).join(", ")}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+              {isScent ? (
+                <div className="mt-10">
+                  <p className="label-caps text-muted-foreground">{t("p.notes")}</p>
+                  <dl className="mt-4 grid grid-cols-3 gap-4">
+                    {(["top", "heart", "base"] as const).map((k) => (
+                      <div key={k}>
+                        <dt
+                          className="font-display text-lg italic"
+                          style={{ color: product.butterfly[0] }}
+                        >
+                          {t(k === "top" ? "p.top" : k === "heart" ? "p.heart" : "p.base")}
+                        </dt>
+                        <dd className="mt-1 text-sm text-foreground/75">
+                          {product.notes[k].map((n) => noteName(n, lang)).join(", ")}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ) : null}
 
               <dl className="mt-10 grid grid-cols-2 gap-6 text-sm">
                 <div>
                   <dt className="label-caps text-muted-foreground">{t("p.brand")}</dt>
                   <dd className="mt-1">{product.brand}</dd>
                 </div>
-                <div>
-                  <dt className="label-caps text-muted-foreground">{t("p.family")}</dt>
-                  <dd className="mt-1">
-                    {product.families.map((f) => tr(getFamily(f).label)).join(" · ")}
-                  </dd>
-                </div>
+                {isScent ? (
+                  <div>
+                    <dt className="label-caps text-muted-foreground">{t("p.family")}</dt>
+                    <dd className="mt-1">
+                      {product.families.map((f) => tr(getFamily(f).label)).join(" · ")}
+                    </dd>
+                  </div>
+                ) : null}
                 <div className="col-span-2">
                   <dt className="label-caps text-muted-foreground">{t("p.availability")}</dt>
                   <dd className="mt-1 text-foreground/75">{t("p.availabilityValue")}</dd>
@@ -198,11 +210,13 @@ function ProductPage() {
               </dl>
 
               <div className="mt-10">
-                <p className="label-caps text-muted-foreground">{t("p.size")}</p>
+                <p className="label-caps text-muted-foreground">
+                  {t(isScent ? "p.size" : "p.option")}
+                </p>
                 <div
                   className="mt-3 flex flex-wrap gap-2"
                   role="radiogroup"
-                  aria-label={t("p.size")}
+                  aria-label={t(isScent ? "p.size" : "p.option")}
                 >
                   {product.variants.map((v) => (
                     <button
